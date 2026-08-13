@@ -1,364 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Planet Patrol — Climate Action by Grade 4</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #fef8e7;
-    --paper-dark: #f5ebc8;
-    --leaf: #4a8a3a;
-    --leaf-dark: #2d5d24;
-    --sky: #5fb4d9;
-    --sun: #f5c542;
-    --coral: #ef6b5c;
-    --ink: #2b2117;
-    --shadow: rgba(43, 33, 23, 0.18);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Quicksand', sans-serif;
-    background-color: var(--paper);
-    background-image:
-      radial-gradient(circle at 20% 30%, rgba(245, 197, 66, 0.08) 0%, transparent 40%),
-      radial-gradient(circle at 80% 70%, rgba(95, 180, 217, 0.08) 0%, transparent 40%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%232b2117' fill-opacity='0.025'%3E%3Ccircle cx='15' cy='15' r='1'/%3E%3Ccircle cx='75' cy='45' r='1'/%3E%3Ccircle cx='135' cy='95' r='1'/%3E%3Ccircle cx='45' cy='125' r='1'/%3E%3Ccircle cx='160' cy='160' r='1'/%3E%3C/g%3E%3C/svg%3E");
-    color: var(--ink);
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
-
-  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-
-  /* ====== NAV ====== */
-  nav {
-    position: sticky; top: 0; z-index: 100;
-    background: var(--paper);
-    border-bottom: 3px dashed var(--leaf);
-    padding: 14px 0;
-  }
-  .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-  .logo { font-family: 'Caprasimo', serif; font-size: 1.5rem; color: var(--leaf-dark); display: flex; align-items: center; gap: 8px; }
-  .logo-emoji { font-size: 1.8rem; display: inline-block; animation: spin 8s linear infinite; }
-  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
-  .nav-links a {
-    text-decoration: none; color: var(--ink); font-weight: 600;
-    padding: 6px 12px; border-radius: 20px; transition: all 0.2s;
-  }
-  .nav-links a:hover { background: var(--sun); transform: rotate(-2deg); }
-
-  /* ====== HERO ====== */
-  .hero { padding: 70px 0 60px; text-align: center; position: relative; }
-  .hero::before, .hero::after {
-    content: ''; position: absolute; border-radius: 50%; opacity: 0.5;
-  }
-  .hero::before { top: 30px; left: 5%; width: 80px; height: 80px; background: var(--sun); animation: float 6s ease-in-out infinite; }
-  .hero::after { top: 100px; right: 8%; width: 120px; height: 60px; background: white; border-radius: 50px; animation: float 8s ease-in-out infinite reverse; }
-  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-
-  .tagline {
-    display: inline-block; background: var(--coral); color: white;
-    padding: 6px 16px; border-radius: 30px; font-weight: 700; font-size: 0.85rem;
-    letter-spacing: 1px; text-transform: uppercase; transform: rotate(-2deg);
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  h1 {
-    font-family: 'Caprasimo', serif;
-    font-size: clamp(2.8rem, 7vw, 5.5rem);
-    line-height: 1.05; margin: 20px 0; color: var(--leaf-dark);
-  }
-  h1 .underline { position: relative; display: inline-block; }
-  h1 .underline::after {
-    content: ''; position: absolute; left: -4%; right: -4%; bottom: -6px;
-    height: 14px; background: var(--sun); z-index: -1; border-radius: 8px;
-    transform: rotate(-1deg);
-  }
-  .hero-sub {
-    font-size: 1.2rem; max-width: 620px; margin: 0 auto 28px; color: #5a4a35;
-  }
-  .cta {
-    display: inline-block; background: var(--leaf); color: white;
-    padding: 14px 32px; border-radius: 40px; text-decoration: none;
-    font-weight: 700; font-size: 1.1rem; box-shadow: 4px 4px 0 var(--ink);
-    transition: all 0.2s;
-  }
-  .cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-
-  /* ====== SECTIONS ====== */
-  section { padding: 60px 0; }
-  .section-title {
-    font-family: 'Caprasimo', serif; font-size: clamp(2rem, 5vw, 3rem);
-    margin-bottom: 12px; color: var(--leaf-dark);
-  }
-  .section-intro { font-size: 1.1rem; margin-bottom: 36px; max-width: 680px; }
-
-  /* ====== WHY IT MATTERS ====== */
-  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-  .why-card {
-    background: white; padding: 28px; border-radius: 16px;
-    border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--shadow);
-    transition: transform 0.2s;
-  }
-  .why-card:hover { transform: rotate(-1deg) translateY(-4px); }
-  .why-card:nth-child(2) { background: #ffe9a8; transform: rotate(1deg); }
-  .why-card:nth-child(2):hover { transform: rotate(0deg) translateY(-4px); }
-  .why-card:nth-child(3) { background: #c5e5d0; }
-  .why-emoji { font-size: 2.8rem; display: block; margin-bottom: 12px; }
-  .why-card h3 { font-family: 'Caprasimo', serif; font-size: 1.4rem; margin-bottom: 8px; color: var(--leaf-dark); }
-
-  /* ====== FACTS STRIP ====== */
-  .facts {
-    background: var(--leaf-dark); color: var(--paper);
-    padding: 50px 0; margin: 40px 0; position: relative;
-  }
-  .facts::before, .facts::after {
-    content: ''; position: absolute; left: 0; right: 0; height: 16px;
-    background-image: linear-gradient(135deg, var(--paper) 25%, transparent 25%),
-                      linear-gradient(225deg, var(--paper) 25%, transparent 25%);
-    background-size: 24px 16px;
-  }
-  .facts::before { top: -1px; background-position: 0 0; transform: scaleY(-1); }
-  .facts::after { bottom: -1px; }
-  .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; text-align: center; }
-  .fact-num {
-    font-family: 'Caprasimo', serif; font-size: 3.5rem; color: var(--sun); display: block;
-  }
-  .fact-label { font-size: 1rem; opacity: 0.9; }
-
-  /* ====== WHAT KIDS CAN DO ====== */
-  .actions-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .action {
-    background: white; padding: 22px; border-radius: 12px;
-    border-left: 8px solid var(--leaf); display: flex; gap: 16px; align-items: flex-start;
-    box-shadow: 3px 3px 0 var(--shadow);
-  }
-  .action:nth-child(even) { border-left-color: var(--coral); }
-  .action:nth-child(3n) { border-left-color: var(--sky); }
-  .action-num {
-    background: var(--ink); color: var(--sun); width: 38px; height: 38px;
-    border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font-family: 'Caprasimo', serif; font-size: 1.3rem; flex-shrink: 0;
-  }
-  .action h4 { font-family: 'Caprasimo', serif; color: var(--leaf-dark); margin-bottom: 4px; font-size: 1.15rem; }
-  .action p { font-size: 0.95rem; color: #5a4a35; }
-
-  /* ====== PLEDGE ====== */
-  .pledge {
-    background: var(--sky); padding: 50px 30px; border-radius: 24px;
-    border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--shadow);
-    text-align: center; max-width: 720px; margin: 0 auto;
-  }
-  .pledge h2 { font-family: 'Caprasimo', serif; font-size: 2.2rem; color: var(--ink); margin-bottom: 16px; }
-  .pledge-text { font-size: 1.1rem; margin-bottom: 24px; font-weight: 600; }
-  .pledge-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .pledge-form input {
-    padding: 12px 18px; border-radius: 30px; border: 3px solid var(--ink);
-    font-family: 'Quicksand', sans-serif; font-size: 1rem; min-width: 220px;
-  }
-  .pledge-form button {
-    padding: 12px 28px; border-radius: 30px; border: 3px solid var(--ink);
-    background: var(--sun); font-family: 'Quicksand', sans-serif; font-weight: 700;
-    font-size: 1rem; cursor: pointer; box-shadow: 3px 3px 0 var(--ink);
-    transition: all 0.15s;
-  }
-  .pledge-form button:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-  .pledge-counter {
-    margin-top: 24px; font-family: 'Caprasimo', serif; font-size: 1.3rem;
-  }
-  .pledge-counter span { color: var(--coral); font-size: 2rem; }
-  .thanks { display: none; font-weight: 700; color: var(--leaf-dark); margin-top: 14px; font-size: 1.1rem; }
-  .thanks.show { display: block; animation: pop 0.4s; }
-  @keyframes pop { 0% { transform: scale(0.5); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
-
-  /* ====== TEAM ====== */
-  .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
-  .member {
-    background: white; padding: 24px; border-radius: 16px; text-align: center;
-    border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--shadow);
-  }
-  .member:nth-child(1) { background: #ffe9a8; transform: rotate(-1.5deg); }
-  .member:nth-child(2) { background: #c5e5d0; transform: rotate(1deg); }
-  .member:nth-child(3) { background: #ffd4cc; transform: rotate(-0.5deg); }
-  .avatar {
-    width: 90px; height: 90px; border-radius: 50%; background: var(--ink);
-    margin: 0 auto 14px; display: flex; align-items: center; justify-content: center;
-    font-family: 'Caprasimo', serif; font-size: 2.4rem; color: var(--sun);
-  }
-  .member h3 { font-family: 'Caprasimo', serif; color: var(--leaf-dark); margin-bottom: 4px; }
-  .member-role { font-size: 0.9rem; color: #5a4a35; font-weight: 600; }
-
-  /* ====== FOOTER ====== */
-  footer {
-    background: var(--ink); color: var(--paper); padding: 40px 0; text-align: center;
-    margin-top: 40px;
-  }
-  footer p { margin-bottom: 8px; }
-  .footer-heart { color: var(--coral); }
-
-  @media (max-width: 600px) {
-    .pledge-form input { min-width: 100%; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Patrol 3.0 — Climate Action Next Stage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7fbf3;
+      --leaf: #3b7d43;
+      --leaf-dark: #1f4a2b;
+      --sky: #58abc8;
+      --sun: #f4c23a;
+      --coral: #e9604a;
+      --ink: #24201b;
+      --shadow: rgba(36, 32, 27, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(180deg, #f8fbf4 0%, #eef5e9 50%, #f8fbf4 100%);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(247, 250, 244, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(59, 125, 67, 0.16);
+      padding: 18px 0;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
+    .logo { font-family: 'Caprasimo', serif; font-size: 1.85rem; color: var(--leaf-dark); display: flex; align-items: center; gap: 10px; }
+    .logo-emoji { font-size: 2rem; animation: float 9s ease-in-out infinite alternate; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .nav-links a:hover { background: rgba(244, 194, 58, 0.15); transform: translateY(-1px); }
+    .hero {
+      padding: 100px 0 60px;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.3;
+    }
+    .hero::before { top: -10px; right: 8%; width: 180px; height: 180px; background: rgba(88, 171, 200, 0.22); }
+    .hero::after { bottom: 20px; left: 7%; width: 140px; height: 140px; background: rgba(244, 194, 58, 0.20); }
+    .hero-sub { display: inline-flex; gap: 10px; align-items: center; padding: 12px 18px; border-radius: 999px; background: var(--coral); color: white; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; box-shadow: 4px 4px 0 rgba(36,32,27,0.12); }
+    h1 { font-family: 'Caprasimo', serif; font-size: clamp(3rem, 6vw, 5.2rem); margin: 24px auto 18px; max-width: 760px; color: var(--leaf-dark); line-height: 1.02; }
+    .hero-text { margin: 0 auto 30px; max-width: 700px; color: #4e553f; font-size: 1.15rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .hero-actions a,
+    .hero-actions button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hero-actions a { background: var(--leaf); color: white; box-shadow: 0 16px 28px rgba(36,32,27,0.14); text-decoration: none; }
+    .hero-actions button { background: var(--sky); color: var(--ink); box-shadow: 0 16px 28px rgba(36,32,27,0.14); }
+    .hero-actions a:hover, .hero-actions button:hover { transform: translateY(-3px); }
+    .hero-grid { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .hero-card {
+      background: rgba(255,255,255,0.94);
+      padding: 24px;
+      border-radius: 28px;
+      border: 1px solid rgba(36,32,27,0.08);
+      box-shadow: 0 24px 55px rgba(36,32,27,0.08);
+    }
+    .hero-card h3 { font-family: 'Caprasimo', serif; margin-bottom: 10px; color: var(--leaf-dark); }
+    .hero-card p { color: #4e553f; line-height: 1.8; }
+    section { padding: 72px 0; }
+    .section-highlight { display: inline-flex; gap: 10px; align-items: center; font-family: 'Fraunces', serif; text-transform: uppercase; letter-spacing: 1px; font-size: 0.95rem; color: var(--leaf); margin-bottom: 12px; }
+    .section-title { font-family: 'Caprasimo', serif; font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 8px; color: var(--leaf-dark); }
+    .section-intro { font-size: 1.05rem; max-width: 720px; color: #4e553f; margin-bottom: 34px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .feature-card {
+      background: white;
+      padding: 30px;
+      border-radius: 28px;
+      border: 1px solid rgba(36,32,27,0.08);
+      box-shadow: 0 18px 42px rgba(36,32,27,0.08);
+      transition: transform 0.25s ease;
+    }
+    .feature-card:hover { transform: translateY(-5px); }
+    .feature-card h3 { font-family: 'Caprasimo', serif; margin-bottom: 12px; color: var(--leaf-dark); }
+    .feature-card p { color: #4e553f; line-height: 1.8; }
+    .facts { background: linear-gradient(135deg, rgba(59,125,67,0.96), rgba(88,171,200,0.96)); color: white; padding: 56px 0; border-radius: 34px; }
+    .facts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+    .fact-card {
+      padding: 28px 24px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,0.18);
+      min-height: 176px;
+    }
+    .fact-num { font-family: 'Caprasimo', serif; font-size: 3rem; display: block; margin-bottom: 14px; }
+    .fact-label { font-size: 1rem; line-height: 1.75; opacity: 0.95; }
+    .actions-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .action {
+      background: white;
+      padding: 28px;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(36,32,27,0.08);
+      transition: transform 0.25s ease;
+    }
+    .action:hover { transform: translateY(-5px); }
+    .action-num { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-family: 'Caprasimo', serif; font-size: 1.35rem; background: var(--leaf); color: white; margin-bottom: 18px; }
+    .action h4 { font-family: 'Caprasimo', serif; margin-bottom: 10px; color: var(--leaf-dark); font-size: 1.18rem; }
+    .action p { font-size: 0.96rem; color: #4e553f; line-height: 1.75; }
+    .pledge {
+      background: linear-gradient(135deg, rgba(88,171,200,0.98), rgba(244,194,58,0.98));
+      padding: 54px 34px;
+      border-radius: 38px;
+      border: 2px solid rgba(36,32,27,0.15);
+      box-shadow: 0 26px 62px rgba(36,32,27,0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pledge::after {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      background: rgba(255,255,255,0.16);
+      border-radius: 50%;
+      top: -90px;
+      right: -90px;
+    }
+    .pledge h2 { font-family: 'Caprasimo', serif; font-size: clamp(2rem, 4vw, 2.6rem); color: var(--ink); margin-bottom: 16px; }
+    .pledge-text { font-size: 1.08rem; margin-bottom: 28px; font-weight: 600; color: var(--ink); }
+    .pledge-form { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .pledge-form input { padding: 14px 18px; border-radius: 999px; border: 3px solid var(--ink); font-family: 'Quicksand', sans-serif; font-size: 1rem; min-width: 250px; }
+    .pledge-form button { padding: 14px 30px; border-radius: 999px; border: none; background: var(--leaf); color: white; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; box-shadow: 0 16px 30px rgba(36,32,27,0.14); }
+    .pledge-form button:hover { transform: translateY(-2px); }
+    .progress-bar { width: 100%; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.45); margin: 22px 0 0; overflow: hidden; }
+    .progress-bar .fill { width: 0%; height: 100%; background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.68)); transition: width 0.5s ease; }
+    .pledge-counter { margin-top: 18px; font-family: 'Caprasimo', serif; font-size: 1.25rem; color: var(--ink); }
+    .pledge-counter span { color: var(--coral); font-size: 2rem; }
+    .thanks { display: none; font-weight: 700; color: var(--leaf-dark); margin-top: 16px; font-size: 1.05rem; }
+    .thanks.show { display: block; animation: pop 0.4s ease-out; }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+    .member {
+      background: white;
+      padding: 30px;
+      border-radius: 30px;
+      text-align: center;
+      border: 1px solid rgba(36,32,27,0.08);
+      box-shadow: 0 22px 46px rgba(36,32,27,0.08);
+      transition: transform 0.25s ease;
+    }
+    .member:hover { transform: translateY(-5px); }
+    .avatar { width: 98px; height: 98px; border-radius: 50%; background: var(--ink); margin: 0 auto 18px; display: grid; place-items: center; font-family: 'Caprasimo', serif; font-size: 2.4rem; color: var(--sun); }
+    .member h3 { font-family: 'Caprasimo', serif; color: var(--leaf-dark); margin-bottom: 8px; }
+    .member-role { font-size: 0.95rem; color: #4e553f; font-weight: 600; }
+    footer { background: var(--ink); color: var(--paper); padding: 38px 0; text-align: center; margin-top: 40px; }
+    footer p { margin-bottom: 10px; }
+    .footer-heart { color: var(--coral); }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+    @keyframes pop { 0% { transform: scale(0.75); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .nav-links { display: none; width: 100%; flex-direction: column; gap: 12px; padding-top: 14px; }
+      .nav-links.open { display: flex; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a, .hero-actions button { width: 100%; }
+      .pledge-form input { min-width: 100%; }
+    }
+  </style>
 </head>
-<body>
-
-<nav>
-  <div class="container nav-inner">
-    <div class="logo"><span class="logo-emoji">🌍</span> Planet Patrol</div>
-    <div class="nav-links">
-      <a href="#why">Why</a>
-      <a href="#facts">Facts</a>
-      <a href="#actions">Take Action</a>
-      <a href="#pledge">Pledge</a>
-      <a href="#team">Our Team</a>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="container">
-    <span class="tagline">★ Grade 4 Climate Heroes ★</span>
-    <h1>Save the planet,<br>one <span class="underline">small step</span> at a time.</h1>
-    <p class="hero-sub">We're Jayden, Michael, and Kelsie Ann — and we believe kids can change the world. Welcome to Planet Patrol! 🌱</p>
-    <a href="#pledge" class="cta">Make Your Pledge →</a>
-  </div>
-</header>
-
-<section id="why">
-  <div class="container">
-    <h2 class="section-title">Why does climate action matter?</h2>
-    <p class="section-intro">The Earth is our only home. When the planet gets too hot or too polluted, it hurts animals, plants, and people — including kids like us! The good news? Every small action helps.</p>
-    <div class="why-grid">
-      <div class="why-card">
-        <span class="why-emoji">🐘</span>
-        <h3>For the Animals</h3>
-        <p>Elephants, lions, polar bears, and so many other animals are losing their homes because of climate change. We can help protect them.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-emoji">🌳</span>
-        <h3>For the Forests</h3>
-        <p>Trees give us oxygen to breathe and homes for birds and bugs. When forests disappear, the whole planet feels it.</p>
-      </div>
-      <div class="why-card">
-        <span class="why-emoji">💧</span>
-        <h3>For Clean Water</h3>
-        <p>Climate change makes droughts worse. Saving water and keeping rivers clean means there's enough for everyone.</p>
+<body id="top">
+  <nav>
+    <div class="container nav-inner">
+      <div class="logo"><span class="logo-emoji">🌎</span> Planet Patrol 3.0</div>
+      <button class="nav-toggle" aria-label="Toggle menu" onclick="toggleMenu()"><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#why">Why</a>
+        <a href="#new">What’s New</a>
+        <a href="#actions">Do</a>
+        <a href="#pledge">Pledge</a>
+        <a href="#team">Team</a>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="facts" class="facts">
-  <div class="container">
-    <div class="facts-grid">
-      <div>
-        <span class="fact-num">7.5B</span>
-        <span class="fact-label">people share our planet</span>
+  </nav>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-sub">Grade 4 Climate Champions</div>
+      <h1>Planet Patrol 3.0 — the next stage of action.</h1>
+      <p class="hero-text">A new chapter for kids who want climate action, stronger pledges, and a simpler way to lead their community forward.</p>
+      <div class="hero-actions">
+        <a href="#pledge">Join the pledge</a>
+        <button onclick="scrollToSection('new')">See what’s new</button>
       </div>
-      <div>
-        <span class="fact-num">1M+</span>
-        <span class="fact-label">species at risk of extinction</span>
-      </div>
-      <div>
-        <span class="fact-num">2030</span>
-        <span class="fact-label">the year experts say we must act by</span>
-      </div>
-      <div>
-        <span class="fact-num">100%</span>
-        <span class="fact-label">of us can help — including kids!</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="actions">
-  <div class="container">
-    <h2 class="section-title">10 things kids can do today</h2>
-    <p class="section-intro">You don't have to be a grown-up to make a difference. Try these at home, at school, or with your friends!</p>
-    <div class="actions-list">
-      <div class="action"><div class="action-num">1</div><div><h4>Turn off lights</h4><p>Switch off lights when you leave a room. It saves energy!</p></div></div>
-      <div class="action"><div class="action-num">2</div><div><h4>Plant a tree</h4><p>Trees absorb carbon dioxide and give us fresh oxygen.</p></div></div>
-      <div class="action"><div class="action-num">3</div><div><h4>Bring a reusable bottle</h4><p>Skip plastic bottles. One reusable bottle saves hundreds!</p></div></div>
-      <div class="action"><div class="action-num">4</div><div><h4>Walk or cycle</h4><p>For short trips, use your feet or a bike instead of a car.</p></div></div>
-      <div class="action"><div class="action-num">5</div><div><h4>Recycle properly</h4><p>Sort paper, plastic, and food waste. They each have a journey!</p></div></div>
-      <div class="action"><div class="action-num">6</div><div><h4>Eat all your food</h4><p>Wasted food creates greenhouse gases. Finish your plate!</p></div></div>
-      <div class="action"><div class="action-num">7</div><div><h4>Take shorter showers</h4><p>Try a 5-minute shower. You save water AND energy.</p></div></div>
-      <div class="action"><div class="action-num">8</div><div><h4>Make a compost bin</h4><p>Turn food scraps into food for plants. It's like magic!</p></div></div>
-      <div class="action"><div class="action-num">9</div><div><h4>Use both sides of paper</h4><p>One tree makes a LOT of paper. Use every bit.</p></div></div>
-      <div class="action"><div class="action-num">10</div><div><h4>Teach someone else</h4><p>Tell your family, friends, or even your teacher what you learned!</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="pledge">
-  <div class="container">
-    <div class="pledge">
-      <h2>🌟 Take the Planet Patrol Pledge 🌟</h2>
-      <p class="pledge-text">"I promise to do my part to take care of our planet — one small action at a time!"</p>
-      <div class="pledge-form">
-        <input type="text" id="nameInput" placeholder="Your first name" maxlength="20" />
-        <button onclick="makePledge()">I Pledge!</button>
-      </div>
-      <div class="pledge-counter">Pledges so far: <span id="count">3</span></div>
-      <div class="thanks" id="thanks"></div>
-    </div>
-  </div>
-</section>
-
-<section id="team">
-  <div class="container">
-    <h2 class="section-title">Meet the Planet Patrol team</h2>
-    <p class="section-intro">We're three Grade 4 students who care about the Earth and want to help other kids care too.</p>
-    <div class="team-grid">
-      <div class="member">
-        <div class="avatar">J</div>
-        <h3>Jayden Jabali</h3>
-        <p class="member-role">Team Lead 🌟</p>
-      </div>
-      <div class="member">
-      <div class="member">
-        <div class="avatar">A</div>
-        <h3>Anthony Macharia</h3>
-        <p class="member-role">Creative Director 🎨</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <h3>Stronger missions</h3>
+          <p>New monthly themes, planet-friendly challenges, and teamwork goals for every school and family.</p>
+        </div>
+        <div class="hero-card">
+          <h3>One united crew</h3>
+          <p>Jayden and Anthony lead Planet Patrol 3.0 together with clear roles, bold ideas, and more support for every kid.</p>
+        </div>
+        <div class="hero-card">
+          <h3>Every step counts</h3>
+          <p>Track your pledge progress, mark completed missions, and celebrate every change you make.</p>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <p>Made with <span class="footer-heart">♥</span> by Grade 4 students who love the Earth</p>
-    <p style="font-size: 0.9rem; opacity: 0.7;">© Planet Patrol · A climate action project</p>
-  </div>
-</footer>
-
-<script>
-  let pledgeCount = 3;
-  function makePledge() {
-    const input = document.getElementById('nameInput');
-    const name = input.value.trim();
-    if (!name) { input.focus(); return; }
-    pledgeCount++;
-    document.getElementById('count').textContent = pledgeCount;
-    const thanks = document.getElementById('thanks');
-    thanks.textContent = `Thank you, ${name}! 🌍 Welcome to Planet Patrol!`;
-    thanks.classList.add('show');
-    input.value = '';
-    setTimeout(() => thanks.classList.remove('show'), 5000);
-  }
-  document.getElementById('nameInput').addEventListener('keypress', e => {
-    if (e.key === 'Enter') makePledge();
-  });
-</script>
-
+  </header>
+  <section id="why">
+    <div class="container">
+      <p class="section-highlight">Planet Patrol 3.0</p>
+      <h2 class="section-title">Why this version matters</h2>
+      <p class="section-intro">3.0 is about action with heart, habits with meaning, and kids leading the change. We made it simpler, stronger, and more exciting.</p>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Protect more nature</h3>
+          <p>Every action helps wildlife, forests, and water. 3.0 adds new ideas for home, school, and play.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Every kid can join</h3>
+          <p>Young climate heroes can jump in with easy pledges, teamwork, and positive progress tracking.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Celebrate every win</h3>
+          <p>Mark your goals, share progress, and see how your small actions add up to big change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="new" class="facts">
+    <div class="container">
+      <p class="section-highlight">What’s new</p>
+      <h2 class="section-title">Planet Patrol 3.0 upgrades</h2>
+      <p class="section-intro">This version includes better mission boards, stronger pledge goals, and a leadership team made for action.</p>
+      <div class="facts-grid">
+        <div class="fact-card"><span class="fact-num">3</span><span class="fact-label">new mission themes</span></div>
+        <div class="fact-card"><span class="fact-num">2</span><span class="fact-label">team leaders</span></div>
+        <div class="fact-card"><span class="fact-num">20+</span><span class="fact-label">easy eco actions</span></div>
+        <div class="fact-card"><span class="fact-num">100%</span><span class="fact-label">kid-powered progress</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="actions">
+    <div class="container">
+      <p class="section-highlight">Action list</p>
+      <h2 class="section-title">10 planet patrol actions for 3.0</h2>
+      <p class="section-intro">These actions are perfect for the new version: simple, fun, and full of planet power.</p>
+      <div class="actions-list">
+        <div class="action"><div class="action-num">1</div><div><h4>Turn off lights</h4><p>Switch off lights when you leave a room. It saves energy and keeps the planet cooler.</p></div></div>
+        <div class="action"><div class="action-num">2</div><div><h4>Plant a tree</h4><p>Plant a tree, herb, or flower. Growing plants helps clean the air and gives homes to animals.</p></div></div>
+        <div class="action"><div class="action-num">3</div><div><h4>Bring a reusable bottle</h4><p>Use a water bottle again and again. One reusable bottle can replace hundreds of plastic ones.</p></div></div>
+        <div class="action"><div class="action-num">4</div><div><h4>Walk or cycle</h4><p>Choose your feet or bike for short trips. It's healthy for you and better for the air.</p></div></div>
+        <div class="action"><div class="action-num">5</div><div><h4>Recycle right</h4><p>Sort paper, plastic, and cans the right way. Recycling gives materials a second life.</p></div></div>
+        <div class="action"><div class="action-num">6</div><div><h4>Finish your food</h4><p>When you eat what you serve, you waste less and help reduce greenhouse gases.</p></div></div>
+        <div class="action"><div class="action-num">7</div><div><h4>Shorter showers</h4><p>Try a faster shower. It saves water and energy, and your plants will thank you.</p></div></div>
+        <div class="action"><div class="action-num">8</div><div><h4>Start composting</h4><p>Turn fruit peels and veggie scraps into soil food. Compost helps gardens grow strong.</p></div></div>
+        <div class="action"><div class="action-num">9</div><div><h4>Use both sides of paper</h4><p>Write or draw on both sides of paper. It saves trees and makes your school supplies stretch further.</p></div></div>
+        <div class="action"><div class="action-num">10</div><div><h4>Share what you learn</h4><p>Talk to family, friends, or classmates. Teaching others grows a whole team of planet protectors.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="pledge">
+    <div class="container">
+      <div class="pledge">
+        <h2>🌟 Take the Planet Patrol 3.0 Pledge 🌟</h2>
+        <p class="pledge-text">"I promise to lead with kindness, protect the planet, and try one new action every week."</p>
+        <div class="pledge-form">
+          <input type="text" id="nameInput" placeholder="Your first name" maxlength="20" />
+          <button onclick="makePledge()">I Pledge!</button>
+        </div>
+        <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+        <div class="pledge-counter">Pledges so far: <span id="count">3</span></div>
+        <div class="thanks" id="thanks"></div>
+      </div>
+    </div>
+  </section>
+  <section id="team">
+    <div class="container">
+      <p class="section-highlight">Team 3.0</p>
+      <h2 class="section-title">Planet Patrol leaders</h2>
+      <p class="section-intro">The new crew has two strong leaders who are ready to make 3.0 the best version yet.</p>
+      <div class="team-grid">
+        <div class="member">
+          <div class="avatar">J</div>
+          <h3>Jayden Jabali</h3>
+          <p class="member-role">Team Lead 🌟</p>
+        </div>
+        <div class="member">
+          <div class="avatar">A</div>
+          <h3>Anthony</h3>
+          <p class="member-role">Climate Captain 🔍</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <p>Made with <span class="footer-heart">♥</span> by Grade 4 climate heroes</p>
+      <p style="font-size: 0.9rem; opacity: 0.75;">© Planet Patrol 3.0 · Next-stage climate action</p>
+    </div>
+  </footer>
+  <script>
+    let pledgeCount = 3;
+    const targetPledges = 50;
+    function toggleMenu() {
+      const nav = document.getElementById('navLinks');
+      nav.classList.toggle('open');
+    }
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    function updateProgress() {
+      const fill = document.getElementById('progressFill');
+      const percent = Math.min(100, Math.round((pledgeCount / targetPledges) * 100));
+      fill.style.width = percent + '%';
+      fill.style.background = percent >= 100 ? 'linear-gradient(90deg, rgba(36,122,70,0.96), rgba(244,194,58,0.96))' : 'linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.68))';
+    }
+    function makePledge() {
+      const input = document.getElementById('nameInput');
+      const name = input.value.trim();
+      if (!name) { input.focus(); return; }
+      pledgeCount++;
+      document.getElementById('count').textContent = pledgeCount;
+      updateProgress();
+      const thanks = document.getElementById('thanks');
+      thanks.textContent = `Thank you, ${name}! 🌍 You are part of Planet Patrol 3.0!`;
+      thanks.classList.add('show');
+      input.value = '';
+      setTimeout(() => thanks.classList.remove('show'), 5000);
+    }
+    document.getElementById('nameInput').addEventListener('keypress', e => {
+      if (e.key === 'Enter') makePledge();
+    });
+    updateProgress();
+  </script>
 </body>
 </html>
